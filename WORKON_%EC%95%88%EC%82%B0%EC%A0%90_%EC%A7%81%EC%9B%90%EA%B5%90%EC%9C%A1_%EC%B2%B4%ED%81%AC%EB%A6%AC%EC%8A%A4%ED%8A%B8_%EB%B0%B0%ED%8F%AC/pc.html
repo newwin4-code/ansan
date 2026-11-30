@@ -344,7 +344,14 @@ function renderPlace(){const p=activePlace?PLACES[activePlace]:null;
  if(!p)return '<span class="tag warn">지도상 위치 미확정 · 별도 포지션</span><div style="margin-top:12px">'+renderSection(activeId||'04')+'</div>'+jump('common','공통 운영 기준 확인','공통 기준 보기');
 
  if(activePlace==='law'){
-   const guidance=["법조 타운은 막식기준 3시간전에 마감합니다.", "현재 2026.11.26 기준 3,4,5,6 층 사용가능합니다", "5층은 20면을 남겨놓고 사용이 가능합니다", "6층은 자유롭게 사용이 가능하나 렌터카 회사가 주차하고있어 활용면수가 적습니다", "입차시 수기로 차량등록을 진행하여 2시간만 무료이고 이후 요금이 발생합니다."];
+   const guidance=[
+     "법조 타운은 막식기준 2~3시간전에 마감합니다.",
+     "현재 2026.11.26 기준 3,4,5,6 층 사용가능합니다",
+     "5층은 사용가능 면수에서 20면을 남겨놓고 사용이 가능합니다",
+     "6층은 자유롭게 사용이 가능하나 렌터카 회사가 주차하고있어 활용면수가 적습니다",
+     "입차시 수기로 차량등록을 진행하여 2시간만 무료이고 이후 요금이 발생합니다.",
+     "간혹 차량번호 인식이 되지않아 기기에서 호출하거나 차량등록을 해줘야합니다"
+];
    return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">법조주차장</h2><div class="doc-body">'+
      guidance.map(line=>'<p class="detail-desc" style="margin:0 0 14px">'+esc(line)+'</p>').join('')+'</div>';
  }
@@ -359,30 +366,33 @@ function renderPlace(){const p=activePlace?PLACES[activePlace]:null;
  }
  if(activePlace==='world'){
    const guidance=[
-     '월드타워는 입출차 차선이 병합되어있어 입차와 출차가 혼잡시 젬이 걸리는 타워입니다.',
-     '모니터 관제를 통해 입출차가 어려울시 근무자가 바로 투입되어 교통정리를 해야합니다.',
-     '큰차량 위주로 입차를 받고 출차가 많을 시 입차시키지 않습니다.',
-     '2시간 회차가 걸려있어 2시간 이내 무료출차이며 그 이후는 요금이 발생합니다.'
-   ];
+     "월드타워는 입출차 차선이 병합되어있어 입차와 출차가 혼잡시 젬이 걸리는 타워입니다.",
+     "모니터 관제를 통해 입출차가 어려울시 근무자가 바로 투입되어 교통정리를 해야합니다.",
+     "큰차량 위주로 입차를 받고 출차가 많을 시 입차시키지 않습니다.",
+     "2시간 회차가 걸려있어 2시간 이내 무료출차이며 그 이후는 요금이 발생합니다.",
+     "각 층 약 24면 주차 가능합니다"
+];
    return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">월드타워</h2><div class="doc-body">'+
      guidance.map(line=>'<p class="detail-desc" style="margin:0 0 14px">'+esc(line)+'</p>').join('')+'</div>';
  }
  if(activePlace==='hwarang'){
    const guidance=[
-     '화랑타워는 입출차 차선이 구분 되어있으나 폭이 좁아 입차와 출차가 혼잡시 젬이 걸리는 타워입니다.',
-     '모니터 관제를 통해 입출차가 어려울시 근무자가 바로 투입되어 교통정리를 해야합니다.',
-     '작은 차량 위주로 입차를 받고 출차가 많을 시 입차시키지 않습니다.',
-     '2시간 회차가 걸려있어 2시간 이내 무료출차이며 그 이후는 요금이 발생합니다.'
-   ];
+     "화랑타워는 입출차 차선이 구분 되어있으나 폭이 좁아 입차와 출차가 혼잡시 젬이 걸리는 타워입니다.",
+     "모니터 관제를 통해 입출차가 어려울시 근무자가 바로 투입되어 교통정리를 해야합니다.",
+     "작은 차량 위주로 입차를 받고 출차가 많을 시 입차시키지 않습니다.",
+     "2시간 회차가 걸려있어 2시간 이내 무료출차이며 그 이후는 요금이 발생합니다.",
+     "각 층 약 23면 주차 가능합니다"
+];
    return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">화랑타워</h2><div class="doc-body">'+
      guidance.map(line=>'<p class="detail-desc" style="margin:0 0 14px">'+esc(line)+'</p>').join('')+'</div>';
  }
  if(activePlace==='sinyang'){
    const guidance=[
-     '약 20~30대 정도 사용이 가능한 주차장입니다',
-     '별도의 안내티켓이 있고 차량입차시 법조와 동일하게 수기로 차량을 등록해야합니다',
-     '사용중인 외부 주차장중 요금이 가장 비쌉니다'
-   ];
+     "약 10면 정도 남기고 사용이 가능한 주차장입니다",
+     "별도의 안내티켓이 있고 차량입차시 법조와 동일하게 수기로 차량을 등록해야 합니다",
+     "주차가능 게시판과 실주차면수가 달라 매번 체크해야합니다",
+     "사용중인 외부 주차장 중 요금이 가장 비쌉니다"
+];
    return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">신양타운주차장</h2><div class="doc-body">'+
      guidance.map(line=>'<p class="detail-desc" style="margin:0 0 14px">'+esc(line)+'</p>').join('')+'</div>';
  }
