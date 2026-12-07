@@ -1,0 +1,18 @@
+{
+  "id": "/admin.html",
+  "name": "(주)발렛시티 안산점 관리자",
+  "short_name": "발렛시티 관리자",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f8",
+  "theme_color": "#26343b",
+  "icons": [
+    {
+      "src": "/push-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
