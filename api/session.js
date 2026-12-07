@@ -1,4 +1,4 @@
-import {approved,cookie,noCache} from '../auth.js';
+import {access,cookie,noCache} from '../auth.js';
 export default async function handler(req,res){noCache(res);if(req.method!=='POST')return res.status(405).end();if(!req.headers.origin||req.headers.origin!==`https://${req.headers.host}`)return res.status(403).end();
 if(req.body?.logout===true){res.setHeader('Set-Cookie',cookie('',0));return res.status(204).end();}
-try{const token=req.body?.token;if(!await approved(token)){res.setHeader('Set-Cookie',cookie('',0));return res.status(403).json({error:'승인된 계정만 접근 가능합니다.'});}res.setHeader('Set-Cookie',cookie(token,3600));return res.status(204).end();}catch(e){return res.status(503).json({error:'인증 서버 연결 실패'});}}
+try{const token=req.body?.token;const level=await access(token);if(level!=='manual'){res.setHeader('Set-Cookie',cookie('',0));return res.status(403).json({error:level==='training'?'training_only':'승인된 계정만 접근 가능합니다.'});}res.setHeader('Set-Cookie',cookie(token,3600));return res.status(204).end();}catch(e){return res.status(503).json({error:'인증 서버 연결 실패'});}}
