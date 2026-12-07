@@ -42,21 +42,17 @@ def items(lst):
 
 POS = [  # (앵커, 표시 이름, 본문)
     ('common', '공통 운영 기준', items(sec['01']['items'])),
-    ('threewaycontrol', '삼거리통제', items(hotspot_items('threewaycontrol'))),
     ('threeway', '삼거리', items(sec['04']['items'])),
     ('worldgate', '월드 입구', items(sec['02']['items'])),
     ('hwaranggate', '화랑 입구', items(sec['03']['items'])),
     ('hallgate', '본관 입구 (VIP)', items(sec['05']['items'])),
-    ('hall2', '본관 2층', items(hotspot_items('hall2'))),
     ('world2', '월드 2층 (입·출차 통제)', items(sec['06']['items'])),
-    ('world34', '월드 3·4층 (차량 흐름·차단기)', items(sec['07']['items'])),
     ('lawgate', '법조 입구 (차량 식별·티켓)', items(sec['08']['items'])),
-    ('law34', '법조 3·4층 (지정 층수 통제)', items(sec['09']['items'])),
     ('shuttle', '셔틀탑승장', items(hotspot_items('shuttle'))),
 ]
 PARK = [('월드타워', 'world'), ('화랑타워', 'hwarang'), ('법조주차장', 'law'), ('신양타운주차장', 'sinyang'), ('대우빌딩', 'daewoo'), ('고릴라주차장', 'gorilla')]
 park_html = ''.join(f'<div class="park"><h4>{e(n)}</h4><ul>' + ''.join(f'<li>{e(t)}</li>' for t in place(k)) + '</ul></div>' for n, k in PARK)
-EXTRA = [('parking', '주차장 안내', park_html), ('radio', '공통 무전 보고 기준', items(sec['10']['items'])), ('emergency', '돌발 상황 대응', items(sec['11']['items']))]
+EXTRA = [('radio', '공통 무전 보고 기준', items(sec['10']['items'])), ('emergency', '돌발 상황 대응', items(sec['11']['items']))]
 ALL = POS + EXTRA
 
 safety = '<div class="safety"><b>차도 근무 안전수칙</b> 차는 내 신호에 안 설 수도 있습니다 · 차를 등지지 않기 · 차 정면·차 사이에 서지 않기 · 뛰지 않기 · 차도에서 휴대폰 보지 않기</div>'
