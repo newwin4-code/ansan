@@ -8,5 +8,5 @@ const dest='/staff.html?next='+encodeURIComponent('/'+pages[view]);
 try{if(!await approved(tokenFrom(req))){res.setHeader('Set-Cookie',cookie('',0));res.setHeader('Location',dest);return res.status(302).end();}
 const html=await readFile(path.join(process.cwd(),'private',pages[view]),'utf8');
 res.setHeader('Content-Type','text/html; charset=utf-8');
-return res.status(200).send(req.method==='HEAD'?'':html.replace('</body>','<a href="/staff.html?logout=1" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#26343b;color:white;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:13px">로그아웃</a></body>'));}
+return res.status(200).send(req.method==='HEAD'?'':html.replace('</body>','<div style="position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><a href="/staff.html?view=training" style="background:#26343b;color:white;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:13px">직원 교육·관리</a><a href="/staff.html?logout=1" style="background:#26343b;color:white;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:13px">로그아웃</a></div></body>'));}
 catch(e){return res.status(503).send('인증 또는 페이지 연결 오류. 잠시 후 다시 시도하세요.');}}
