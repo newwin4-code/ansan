@@ -10,6 +10,8 @@ const dest='/staff.html?next='+encodeURIComponent('/'+pages[view]);
 try{if(!await approved(tokenFrom(req))){res.setHeader('Set-Cookie',cookie('',0));res.setHeader('Location',dest);return res.status(302).end();}
 const manualVersion='2026.12.01';
 const html=(await readFile(path.join(process.cwd(),'private',pages[view]),'utf8'))
+.replace(/10 · 공통 무전 보고 기준/g,'공통 무전 보고 기준')
+.replace(/11 · 돌발 상황 대응/g,'돌발 상황 대응')
 .replace(/현장 운영 기준 · \d{4}\.\d{2}\.\d{2}/g,'현장 운영 기준 · '+manualVersion)
 .replace(/<div class="version">(?:현장 열람용|모바일 전용)<\/div>/g,'<div class="version" title="현장 운영 기준 · '+manualVersion+'">'+manualVersion+'</div>')
 .replace('</head>','<style>.mobile-header .version{display:block!important;white-space:nowrap;flex-shrink:0;font-size:10px!important}</style><style>'+theme+'</style></head>');
