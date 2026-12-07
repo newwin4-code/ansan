@@ -19,6 +19,10 @@
     {
       "source": "/Index.html",
       "destination": "/api/manual?view=legacy"
+    },
+    {
+      "source": "/all.html",
+      "destination": "/api/manual?view=all"
     }
   ],
   "headers": [
