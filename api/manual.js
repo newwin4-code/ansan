@@ -14,6 +14,10 @@ const html=(await readFile(path.join(process.cwd(),'private',pages[view]),'utf8'
 .replace(/11 · 돌발 상황 대응/g,'돌발 상황 대응')
 .replace(/현장 운영 기준 · \d{4}\.\d{2}\.\d{2}/g,'현장 운영 기준 · '+manualVersion)
 .replace(/<div class="version">(?:현장 열람용|모바일 전용)<\/div>/g,'<div class="version" title="현장 운영 기준 · '+manualVersion+'">'+manualVersion+'</div>')
+.replace(/<button\b[^>]*data-(?:view|screen)="check"[^>]*>[\s\S]*?<\/button>/g,'')
+.replace(/<section\b[^>]*data-screenpanel="check"[^>]*>[\s\S]*?<\/section>/g,'')
+.replace(/document\.getElementById\('mobileCheck'\)\.innerHTML=renderCheck\(\);/g,'')
+.replace(/(\.bottom-nav\{[^}]*grid-template-columns:)repeat\(5,1fr\)/g,'$1repeat(4,1fr)')
 .replace('</head>','<style>.mobile-header .version{display:block!important;white-space:nowrap;flex-shrink:0;font-size:10px!important}</style><style>'+theme+'</style></head>');
 res.setHeader('Content-Type','text/html; charset=utf-8');
 const page=view==='pc'?html.replace('</body>',actions+'</body>'):html.replace('</header>',actions+'</header>');
