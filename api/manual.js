@@ -1,0 +1,12 @@
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {approved,tokenFrom,noCache,cookie} from '../auth.js';
+const pages={pc:'pc.html',mobile:'mobile.html',legacy:'Index.html'};
+export default async function handler(req,res){noCache(res);if(!['GET','HEAD'].includes(req.method))return res.status(405).end();
+const view=req.query.view;if(typeof view!=='string'||!Object.hasOwn(pages,view))return res.status(404).end();
+const dest='/staff.html?next='+encodeURIComponent('/'+pages[view]);
+try{if(!await approved(tokenFrom(req))){res.setHeader('Set-Cookie',cookie('',0));res.setHeader('Location',dest);return res.status(302).end();}
+const html=await readFile(path.join(process.cwd(),'private',pages[view]),'utf8');
+res.setHeader('Content-Type','text/html; charset=utf-8');
+return res.status(200).send(req.method==='HEAD'?'':html.replace('</body>','<a href="/staff.html?logout=1" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#26343b;color:white;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:13px">로그아웃</a></body>'));}
+catch(e){return res.status(503).send('인증 또는 페이지 연결 오류. 잠시 후 다시 시도하세요.');}}

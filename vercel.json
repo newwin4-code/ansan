@@ -1,0 +1,43 @@
+{
+  "framework": null,
+  "buildCommand": "node -e \"console.log('Static files ready')\"",
+  "outputDirectory": "public",
+  "functions": {
+    "api/manual.js": {
+      "includeFiles": "private/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/pc.html",
+      "destination": "/api/manual?view=pc"
+    },
+    {
+      "source": "/mobile.html",
+      "destination": "/api/manual?view=mobile"
+    },
+    {
+      "source": "/Index.html",
+      "destination": "/api/manual?view=legacy"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}
