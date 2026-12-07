@@ -73,7 +73,7 @@ const POS=[
  {id:'09',label:'법조 3·4층',place:'law'}
 ];
 const PLACES={
- hall:{name:'빌라드지디 안산점',ids:['05'],desc:'웨딩홀 위치입니다. 문서에 있는 정문 입구 VIP 안내 매뉴얼과 연결했습니다. 실제 출입구의 정확한 위치는 별도 표시되지 않았습니다.'},
+ hall:{name:'본관 주차장',ids:['05'],desc:'웨딩홀 위치입니다. 문서에 있는 정문 입구 VIP 안내 매뉴얼과 연결했습니다. 실제 출입구의 정확한 위치는 별도 표시되지 않았습니다.'},
  gorilla:{name:'고릴라주차장',ids:[],desc:'지도에 표시된 주차장입니다. 제공된 원본 문서에는 이 장소의 전용 매뉴얼이 없어 공통 운영 기준만 제공합니다.'},
  hwarang:{name:'화랑타워',ids:['03'],desc:'일반 하객·혼주·상담·시식 차량의 진입 안내와 표준 멘트를 확인합니다.'},
  world:{name:'월드타워',ids:['02','06','07'],desc:'외부 진입 안내, 2층 입·출차 통제, 3·4층 차량 흐름·차단기 관리 기준입니다.'},
@@ -100,6 +100,7 @@ function renderItems(items){let h='',kind='',parts=[];
 function renderSection(id){let s=byId[id];return '<div class="eyebrow">POSITION '+s.id+' · 현장 운영 기준</div><h2 class="detail-title">'+esc(s.title)+'</h2><div class="doc-body">'+renderItems(s.items)+'</div>';}
 function renderPlace(){const p=activePlace?PLACES[activePlace]:null;
  if(!p)return '<span class="tag warn">지도상 위치 미확정 · 별도 포지션</span><div style="margin-top:12px">'+renderSection(activeId||'04')+'</div>'+jump('common','공통 운영 기준 확인','공통 기준 보기');
+ if(activePlace==='hall'){return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">본관 주차장</h2><div class="doc-body">'+renderItems(byId['05'].items)+'</div>'+jump('radio','현장 상황별 무전 보고가 필요할 때','무전 기준 보기');}
  let h='<div class="eyebrow">MAP POSITION · 포지션 선택</div><h2 class="detail-title">'+esc(p.name)+'</h2><p class="detail-desc">'+esc(p.desc)+'</p>';
  if(!p.ids.length)return h+'<div class="empty"><b>원본 문서에 해당 장소의 전용 지침이 없습니다.</b>차량 정차와 방문 목적 확인, 관리자 지시, 무전 전파 등의 공통 기준을 적용하세요. 상세 배치는 현장 관리자 지시를 우선합니다.</div>'+jump('common','공통 안전·안내 기준을 확인하세요','공통 운영 보기');
  if(p.ids.length>1)h+='<div class="choices">'+p.ids.map(id=>'<button type="button" class="choice '+(activeId===id?'selected':'')+'" data-subpos="'+id+'">'+esc(POS.find(x=>x.id===id).label)+'</button>').join('')+'</div>';

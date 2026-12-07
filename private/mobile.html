@@ -322,7 +322,7 @@ const POS=[
  {id:'08',label:'법조 입구',place:'law'}
 ];
 const PLACES={
- hall:{name:'빌라드지디 안산점',ids:['05'],desc:'웨딩홀 위치입니다. 문서에 있는 정문 입구 VIP 안내 매뉴얼과 연결했습니다. 실제 출입구의 정확한 위치는 별도 표시되지 않았습니다.'},
+ hall:{name:'본관 주차장',ids:['05'],desc:'웨딩홀 위치입니다. 문서에 있는 정문 입구 VIP 안내 매뉴얼과 연결했습니다. 실제 출입구의 정확한 위치는 별도 표시되지 않았습니다.'},
  gorilla:{name:'고릴라주차장',ids:[],desc:''},
  hwarang:{name:'화랑타워',ids:[],desc:''},
  world:{name:'월드타워',ids:[],desc:''},
@@ -406,6 +406,9 @@ function renderHotspot(){
 function renderPlace(){const p=activePlace?PLACES[activePlace]:null;
  if(!p)return '<span class="tag warn">지도상 위치 미확정 · 별도 포지션</span><div style="margin-top:12px">'+renderSection(activeId||'04')+'</div>'+jump('common','공통 운영 기준 확인','공통 기준 보기');
 
+ if(activePlace==='hall'){
+   return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">본관 주차장</h2><div class="doc-body">'+renderItems(byId['05'].items)+'</div>'+jump('radio','현장 상황별 무전 보고가 필요할 때','무전 기준 보기');
+ }
  if(activePlace==='law'){
    const guidance=["법조 타운은 막식기준 3시간전에 마감합니다.", "현재 2026.11.26 기준 3,4,5,6 층 사용가능합니다", "5층은 20면을 남겨놓고 사용이 가능합니다", "6층은 자유롭게 사용이 가능하나 렌터카 회사가 주차하고있어 활용면수가 적습니다", "입차시 수기로 차량등록을 진행하여 2시간만 무료이고 이후 요금이 발생합니다."];
    return '<div class="eyebrow">주차장 / 현장 안내</div><h2 class="detail-title">법조주차장</h2><div class="doc-body">'+
